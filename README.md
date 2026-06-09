@@ -76,3 +76,7 @@ pip install -r requirements.txt
 | POST    | `/api/case`            | `create_case(payload)`                 |
 | GET     | `/api/case/{caseId}`   | `get_case(case_id)`                    |
 | PATCH   | `/api/case/{caseId}`   | `update_case(case_id, payload)`        |
+
+## Contributors
+
+- [Panagiotis Papaioannou](https://github.com/papajohn-uop)

@@ -1,0 +1,206 @@
+{
+  "info": {
+    "_postman_id": "3b64070a-1e2d-42ca-97f6-6da56dbb8914",
+    "name": "TheHive",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "31367461"
+  },
+  "item": [
+    {
+      "name": "Show user context",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/user/current",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "user",
+            "current"
+          ]
+        },
+        "description": "Shows which TheHive user and organisation the supplied API key represents."
+      },
+      "response": []
+    },
+    {
+      "name": "Create case",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const body = pm.response.json();",
+              "const id = body.id || body._id;",
+              "pm.test('Created case returns an identifier', function () { pm.expect(id).to.be.ok; });",
+              "if (id) { pm.collectionVariables.set('caseId', id); }"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"test case\",\n  \"description\": \"Source: Postman demonstration\\nScenario: Suspicious sign-in.\",\n  \"severity\": 2,\n  \"tags\": [\"postman\", \"notification\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/case",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "case"
+          ]
+        },
+        "description": "Creates a synthetic case and saves the returned case identifier into collection variable caseId."
+      },
+      "response": []
+    },
+    {
+      "name": "Get created case",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/case/{{caseId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "case",
+            "{{caseId}}"
+          ]
+        },
+        "description": "Retrieves the case just created by request 03."
+      },
+      "response": []
+    },
+    {
+      "name": "Reassign case",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"owner\": \"user2@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9000/api/case/{{caseId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "case",
+            "{{caseId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Close created case",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Resolved\",\n  \"summary\": \"Case Closure via Postman\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/case/{{caseId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "case",
+            "{{caseId}}"
+          ]
+        },
+        "description": "Updates the synthetic case to a resolved status. If a configured instance exposes different status options, confirm the values in its UI first."
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{userApi}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9000"
+    },
+    {
+      "key": "userApi",
+      "value": ""
+    },
+    {
+      "key": "caseId",
+      "value": ""
+    }
+  ]
+}
